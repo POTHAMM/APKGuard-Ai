@@ -1,0 +1,14 @@
+# Core backend dependencies
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+requests
+androguard
+groq
+numpy
+scikit-learn
+reportlab
+
+# Optional: install separately for the Frida instrumentation path.
+# frida
