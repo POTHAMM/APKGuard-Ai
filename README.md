@@ -62,16 +62,15 @@ The displayed metrics are from the repository's synthetic feature-vector test ha
 
 ### Generated PDF report
 
-The application generates a two-page PDF threat-intelligence report containing:
+The application generates a two-page PDF threat-intelligence report containing APK identification details, risk assessment, an AI-generated threat summary, score breakdown, permission findings, Smali interpretation, behavioural-analysis indicators, and the ML evaluation snapshot.
 
-- APK identification details and SHA-256 hash.
-- Overall, static, and dynamic risk scores, with simulation status identified.
-- AI-generated threat summary and score breakdown.
-- Android permission inventory, including flagged permissions.
-- Smali interpretation and selected code-analysis findings.
-- Behavioural-analysis indicators and the synthetic ML evaluation summary.
+**Page 1: Risk assessment and threat summary**
 
-The report preview images are being re-uploaded from the verified source captures. Until that is complete, this section documents the report contents without embedding the corrupted preview assets.
+![APKGuard AI PDF report, page 1](screenshots/APKGuard_AI_PDF_Report_Page_1.webp)
+
+**Page 2: Smali analysis, behavioural findings, and evaluation summary**
+
+![APKGuard AI PDF report, page 2](screenshots/APKGuard_AI_PDF_Report_Page_2.webp)
 
 ### YARA rule export
 
