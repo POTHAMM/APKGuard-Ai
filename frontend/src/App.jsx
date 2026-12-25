@@ -40,8 +40,8 @@ function UploadPage({onResults}){
       setTimeout(()=>onResults(data),400);
     }catch(e){setStatus("error");setErrMsg(e.message);}
   };
-  const FEATURES=[[Search,"Static Analysis","DEX, manifest, resources"],[Cpu,"AI Threat Intel","LLaMA 3.3 70B via Groq"],[Eye,"MITRE ATT&CK","Mobile technique mapping"],[Globe,"VirusTotal","72-engine hash lookup"],[Lock,"Permission Audit","Dangerous perm detection"],[BarChart2,"Risk Scoring","0-100 weighted score"]];
-  const STATS=[["72","AV Engines"],["200+","Checks Run"],["~30s","AVG SCAN"],["100%","Open Source"]];
+  const FEATURES=[[Search,"Static Analysis","DEX, manifest, resources"],[Cpu,"AI Threat Intel","LLaMA 3.3 70B via Groq"],[Eye,"MITRE ATT&CK","Mobile technique mapping"],[Globe,"VirusTotal","Hash reputation lookup"],[Lock,"Permission Audit","Dangerous permission review"],[BarChart2,"Risk Scoring","Weighted 0-100 score"]];
+  const STATS=[["STATIC","ANALYSIS"],["AI","THREAT CONTEXT"],["ML","ASSISTED SCORING"],["PDF","REPORTS"]];
   return(
     <div className="upload-root">
       <div className="grid-bg" aria-hidden/><div className="scanline" aria-hidden/>
@@ -71,7 +71,7 @@ function UploadPage({onResults}){
         {status==="error"&&<div className="upload-err"><AlertTriangle size={14}/> {errMsg}</div>}
         {file&&status==="idle"&&<button className="analyze-btn" onClick={analyze}><Zap size={16}/>Run Security Analysis</button>}
         <div className="features-grid">{FEATURES.map(([Icon,title,desc])=><div key={title} className="feature-card"><div className="feature-icon"><Icon size={16}/></div><div><div className="feature-title">{title}</div><div className="feature-desc">{desc}</div></div></div>)}</div>
-        <p className="upload-footer">Files analyzed locally | No data stored | 100% Open source</p>
+        <p className="upload-footer">Local analysis workflow | Results cached locally | External services may receive sample data</p>
       </div>
     </div>
   );
@@ -83,7 +83,7 @@ function VTBadge({vt, score}){
   const pending=vt.pending,notFound=vt.not_found&&total===0;
   const zeroDay = detected === 0 && total > 0 && !pending && !notFound && score >= 60;
   const color = pending || notFound ? "var(--fg-dim)" : zeroDay ? "var(--c-critical)" : detected === 0 ? "var(--c-low)" : detected <= 5 ? "var(--c-medium)" : detected <= 20 ? "var(--c-high)" : "var(--c-critical)";
-  const label = pending ? "Analysis pending..." : notFound ? "Not in VT database" : zeroDay ? `0/${total} — Possible Zero-Day` : detected === 0 ? "Clean — 0 detections" : `${detected}/${total} engines detected`;
+  const label = pending ? "Analysis pending..." : notFound ? "Not in VT database" : zeroDay ? `0/${total} — Possible Zero-Day Signal` : detected === 0 ? "Clean — 0 detections" : `${detected}/${total} engines detected`;
   return(<div className="vt-badge" style={{borderColor:`${color}44`,background:`${color}11`}}>
     <Globe size={14} color={color}/>
     <span style={{color,fontSize:11,fontWeight:700}}>{label}</span>
