@@ -34,6 +34,42 @@ The project is intended for **authorized malware analysis, security education, a
 
 <img src="https://github.com/user-attachments/assets/04377b3d-5204-4274-a970-eefb8a7c7cd9" alt="APKGuard AI security analysis dashboard" width="100%" />
 
+## Screenshots and Demonstrations
+
+These captures show the application interface and representative analysis outputs.
+
+### Analysis dashboard
+
+![APKGuard AI analysis dashboard](screenshots/analysis-dashboard.webp)
+
+### Static findings and MITRE ATT&CK Mobile mapping
+
+![Permissions and MITRE ATT&CK Mobile mapping](screenshots/permissions-mitre.webp)
+
+### LLM-assisted Smali interpretation
+
+![Smali analysis and pseudocode view](screenshots/smali-analysis.webp)
+
+### Behavioural and dynamic-analysis view
+
+![Behavioural and dynamic analysis](screenshots/behavioral-analysis.webp)
+
+### ML-assisted evaluation
+
+![Synthetic feature-vector evaluation](screenshots/ml-evaluation.webp)
+
+The displayed metrics are from the repository's synthetic feature-vector test harness, not an independent real-APK benchmark. See [Evaluation Snapshot and Limitations](#evaluation-snapshot-and-limitations).
+
+### Generated PDF report
+
+![APKGuard AI PDF report, page 1](screenshots/pdf-report-page-1.webp)
+
+![APKGuard AI PDF report, page 2](screenshots/pdf-report-page-2.webp)
+
+### YARA rule export
+
+![YARA rule export](screenshots/yara-rule-export.webp)
+
 ## Core Capabilities
 
 | Capability | Implementation |
